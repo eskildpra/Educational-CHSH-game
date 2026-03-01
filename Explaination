@@ -1,0 +1,42 @@
+Explain the classic senario with the dealer. The players can communicate beforehand with a strategy.
+We have two players that cant communicate. They are each given a secret chip with the number 0 or 1 on it.
+They then return another chip back to the dealer. This chip also either has a 0 or 1 on it.
+If both players recieve a 1-chip from the dealer, they win by giving back different chips.
+If players recieved different chips, they win by giving the same chip.
+If both players recieve a 0-chip, they win by giving the same chip.
+
+In this classic case, the players easily realize that they can achieve the greatest win rate by agreeing on always choosing the same chip.
+
+In the quantum case, the players would like to cheat and increase their win rate. 
+The players now each have access to a box. Their boxes are connected.
+Inside the boxes are balls that have the same color at all times.
+They cannot open the box, then the casino would know that you are cheating.
+The players can only ask the box if the ball is one of two colors opposite on a color wheel.
+When one of the players ask the box, the box decides which of the two colors opposite colors it will answer.
+The boxe's answer depends on how close the actual color was to the question colors on the color wheel.
+Closer on the color wheel indicates a higher probability of answering that color.
+When the box answers a color to a player, both balls are painted that color.
+With this device, the players are able to share information and achieve a higher win rate than 75%.
+
+
+If Alice recives a 0-chip, she will ask the box if the ball is either blue (0) or orange (180). The ball now becomes that color.
+If Bob recieves a 0-chip, then he will ask the box if the ball is either navy blue (22.5) or yellow (202.5).
+If the ball was blue (0), there is a high probability that the box will tell him that it is navy blue (22.5).
+If the ball was orange (180), there is a high probability that the box will tell him that the yellow (202.5).
+Essentially the chances for getting the SAME answer is high, leading them to win the game.
+This is due to the colors being adjacent on thw color wheel.
+
+The same reasoning is used for when Alice and Bob different chips.
+If Alice recives a 1-chip, she chooses purple (90) and green (270)
+If Bob recieves a 1-chip, he chooses cyan (-22.5) and red (157.5)
+
+In the case that they both recieve a 1-chip, the chance of them getting DIFFERENT answers is higher.
+All of this leads them to have a higher probability of winning than 75%.
+
+
+
+
+
+
+
+
