@@ -1,5 +1,6 @@
 import numpy as np
 import os
+import time
 
 
 # CHCS game black box test
@@ -17,7 +18,6 @@ def U_theta(angle):
 def blackbox(theta, phi, classic=False):
     if classic==True:
         phi, theta = 0,0
-
     #Takes angles theta and phi and applies U_theta to A part of bell state phi^+ and U_phi to B part of bell state phi^+
     phi_plus = (1/np.sqrt(2)) * (np.array([1, 0, 0, 1])) # Bell state phi^+
     U_theta_matrix = U_theta(angle=theta)
@@ -40,23 +40,32 @@ def win_check(x,y,a,b):
         return 0
 
 def play_single_game():
+    os.system('cls' if os.name == 'nt' else 'clear')
     print("The magic black box takes two rotation angles theta and phi and prints the probability of winning the game with chosen rotations")
+    print("Give the laptop to Alice and press enter to continue...")
+    input()
     x = np.random.choice([0,1])
     print(f"Alice receives x={x}")
     theta_deg = float(input("Alice, enter your rotation angle theta (in degrees): "))
-    theta_rad = np.deg2rad(theta_deg)/2
+    print("Press enter and give the laptop to Bob.")
+    input()
+    theta_rad = np.deg2rad(theta_deg)
     os.system('cls' if os.name == 'nt' else 'clear')
     print("The magic black box takes two rotation angles theta and phi and prints the probability of winning the game with chosen rotations")
     y = np.random.choice([0,1])
     print(f"Bob receives y={y}")
     phi_deg = float(input("Bob, enter your rotation angle phi (in degrees): "))
-    phi_rad = np.deg2rad(phi_deg)/2
+    print("Press enter and share the laptop.")
+    input()
+    phi_rad = np.deg2rad(phi_deg)
     os.system('cls' if os.name == 'nt' else 'clear')
     a, b = blackbox(theta_rad, phi_rad, classic=False) # Get outputs from the black box
     if win_check(x,y,a,b) == 1:
         print("Congratulations! You win!")
+        print(f"Your outputs were a={a} and b={b}. The winning condition was a+b mod 2 = x*y mod 2, where x={x} and y={y}.")
     else:
         print("Sorry, you lose. Better luck next time!")
+        print(f"Your outputs were a={a} and b={b}. The winning condition was a+b mod 2 = x*y mod 2, where x={x} and y={y}.")
 
 def blackbox2(theta1, phi1, theta2=None, phi2=None, x=None, y=None, classic=False):
     if classic==True:
@@ -106,13 +115,16 @@ def play_multiple_games(hint=False):
     if hint==True:
         print(f"The magic black box takes two rotation angles theta and phi and prints the probability of winning the game with chosen rotations. Runs {N} games and prints the winning probability.")
         theta_deg = float(input("Alice, enter your rotation angle theta (in degrees) for when x=0: "))
-        theta_rad1 = np.deg2rad(theta_deg)/2
+        theta_rad1 = np.deg2rad(theta_deg)
         theta_deg2 = float(input("Alice, enter your rotation angle theta (in degrees) for when x=1: "))
-        theta_rad2 = np.deg2rad(theta_deg2)/2
+        theta_rad2 = np.deg2rad(theta_deg2)
+        os.system('cls' if os.name == 'nt' else 'clear')
+        print("Give the laptop to Bob and press enter to continue...")
+        input()
         phi_deg = float(input("Bob, enter your rotation angle phi (in degrees) for when y=0: "))
-        phi_rad1 = np.deg2rad(phi_deg)/2
+        phi_rad1 = np.deg2rad(phi_deg)
         phi_deg2 = float(input("Bob, enter your rotation angle phi (in degrees) for when y=1: "))
-        phi_rad2 = np.deg2rad(phi_deg2)/2
+        phi_rad2 = np.deg2rad(phi_deg2)
         print("Dgrees entered: theta1 =", theta_deg, "phi1 =", phi_deg, "theta2 =", theta_deg2, "phi2 =", phi_deg2)
         print(f"Running {N} games...")
         for i in range(N):
@@ -125,9 +137,9 @@ def play_multiple_games(hint=False):
     else:
         print(f"The magic black box takes two rotation angles theta and phi and prints the probability of winning the game with chosen rotations. Runs {N} games and prints the winning probability.")
         theta_deg = float(input("Alice, enter your rotation angle theta (in degrees): "))
-        theta_rad1 = np.deg2rad(theta_deg)/2
+        theta_rad1 = np.deg2rad(theta_deg)
         phi_deg = float(input("Bob, enter your rotation angle phi (in degrees): "))
-        phi_rad1 = np.deg2rad(phi_deg)/2
+        phi_rad1 = np.deg2rad(phi_deg)
         print("Dgrees entered: theta =", theta_deg, "phi =", phi_deg,)
         print(f"Running {N} games...")
         for i in range(N):
@@ -164,17 +176,35 @@ def play_classical_games():
         print("Alice and Bob win!")
     else:
         print("Alice and Bob lose!")
+time.sleep(1)
+def play_game():
+    os.system('cls' if os.name == 'nt' else 'clear')
+    print("Welcome to the CHSH quantum game!")
+    print("Give the laptop to the referee Charlie and press enter to continue...")
+    input()
+    print("Press 1 to play a single classical game.")
+    print("Press 2 to play a single quantum game.")
+    print("Press 3 to play multiple quantum games without the hint.")
+    print("Press 4 to play multiple quantum games with the hint.")
+    choice = input("Enter your choice:")
+    if choice == '1':
+        os.system('cls' if os.name == 'nt' else 'clear')
+        play_classical_games()
+    elif choice == '2':
+        os.system('cls' if os.name == 'nt' else 'clear')
+        play_single_game()
+    elif choice == '3':
+        os.system('cls' if os.name == 'nt' else 'clear')
+        play_multiple_games(hint=False)
+    elif choice == '4':
+        os.system('cls' if os.name == 'nt' else 'clear')
+        play_multiple_games(hint=True)
+    print("Thanks for playing the CHSH quantum game!")
+    print("Would you like to play again? (y/n)")
+    play_again = input()
+    if play_again.lower() == 'y':
+        play_game()
+    else:
+        print("Goodbye!")
+play_game()
 
-print("Welcome to the CHSH quantum game!")
-print("Give the laptop to the referee Charlie and press enter to continue...")
-input()
-print("Press 1 to play a single classical game, press 2 to play a single quantum game, press 3 to play multiple quantum games without the hint, press 4 to play multiple quantum games with the hint.")
-choice = input("Enter your choice:")
-if choice == '1':
-    play_classical_games()
-elif choice == '2':
-    play_single_game()
-elif choice == '3':
-    play_multiple_games(hint=False)
-elif choice == '4':
-    play_multiple_games(hint=True)
