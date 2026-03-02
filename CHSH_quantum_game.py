@@ -14,6 +14,22 @@ def U_theta(angle):
     return np.array([[np.cos(angle), np.sin(angle)],
                      [-np.sin(angle), np.cos(angle)]])
 
+def list_assertion(input_str, list_of_valid_inputs, string=False):
+    #Assert that the input is either 0 or 1 without crashing the program
+    while True:
+        try:
+            if string:
+                bit = input_str
+            else:
+                bit = int(input_str)
+        except ValueError:
+            print(f"Input must be in {list_of_valid_inputs}. Please try again.")
+            input_str = input(f"Enter a value from {list_of_valid_inputs}: ")
+        if bit in list_of_valid_inputs:
+            return bit
+        else:
+            print(f"Input must be in {list_of_valid_inputs}. Please try again.")
+            input_str = input(f"Enter a value from {list_of_valid_inputs}: ")
 
 def blackbox(theta, phi, classic=False):
     if classic==True:
@@ -159,14 +175,14 @@ def play_classical_games():
     x = np.random.choice([0,1])
     print("Alice is given the secret bit x =", x)
     print("Input the answer bit a:")
-    a = int(input())
+    a = list_assertion(input(), [0,1])
     print("Press enter and give the laptop to Bob.")
     input()
     os.system('cls' if os.name == 'nt' else 'clear')
     y = np.random.choice([0,1])
     print("Bob is given the secret bit y =", y)
     print("Input the answer bit b:")
-    b = int(input())
+    b = list_assertion(input(), [0,1])
     print("Press enter and share the laptop.")
     input()
     os.system('cls' if os.name == 'nt' else 'clear')
@@ -176,7 +192,12 @@ def play_classical_games():
         print("Alice and Bob win!")
     else:
         print("Alice and Bob lose!")
+
+
+
 time.sleep(1)
+
+
 def play_game():
     os.system('cls' if os.name == 'nt' else 'clear')
     print("Welcome to the CHSH quantum game!")
@@ -186,7 +207,7 @@ def play_game():
     print("Press 2 to play a single quantum game.")
     print("Press 3 to play multiple quantum games without the hint.")
     print("Press 4 to play multiple quantum games with the hint.")
-    choice = input("Enter your choice:")
+    choice = list_assertion(input("Enter your choice:"), ['1','2','3','4'], string=True)
     if choice == '1':
         os.system('cls' if os.name == 'nt' else 'clear')
         play_classical_games()
@@ -201,7 +222,7 @@ def play_game():
         play_multiple_games(hint=True)
     print("Thanks for playing the CHSH quantum game!")
     print("Would you like to play again? (y/n)")
-    play_again = input()
+    play_again = list_assertion(input(), ['y','n'], string=True)
     if play_again.lower() == 'y':
         play_game()
     else:
